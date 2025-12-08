@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Master Pro</title>
+    <link rel="stylesheet" href="styles. css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link  rel = "stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📝 Task Master Pro</h1>
+                <p class="subtitle">Organize your life, one task at a time</p>
+            </div>
+        </header>
+
+        <!-- Statistics Dashboard -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <h3 id="total-tasks">0</h3>
+                <p>Total Tasks</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <h3 id="active-tasks">0</h3>
+                <p>Active</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <h3 id="completed-tasks">0</h3>
+                <p>Completed</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <h3 id="completion-rate">0%</h3>
+                <p>Success Rate</p>
+            </div>
+        </div>
+
+        <!-- Add Task Form -->
+        <div class="add-task-container">
+            <h2 class="section-title">✨ Create New Task</h2>
+            <form id="task-form">
+                <div class="form-row">
+                    <input 
+                        type="text" 
+                        id="task-input" 
+                        placeholder="What needs to be done?" 
+                        required
+                        autocomplete="off"
+                    >
+                    <select id="category-select">
+                        <option value="personal">🏠 Personal</option>
+                        <option value="work">💼 Work</option>
+                        <option value="shopping">🛒 Shopping</option>
+                        <option value="health">💪 Health</option>
+                        <option value="learning">📚 Learning</option>
+                    </select>
+                    <button type="submit" id="add-btn">
+                        <span id="btn-text">Add Task</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-section">
+            <h2 class="section-title">🔍 Filter Tasks</h2>
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+                <div class="filter-divider"></div>
+                <button class="filter-btn" data-filter="personal">🏠 Personal</button>
+                <button class="filter-btn" data-filter="work">💼 Work</button>
+                <button class="filter-btn" data-filter="shopping">🛒 Shopping</button>
+                <button class="filter-btn" data-filter="health">💪 Health</button>
+                <button class="filter-btn" data-filter="learning">📚 Learning</button>
+            </div>
+        </div>
+
+        <!-- Tasks List -->
+        <div class="tasks-container">
+            <div id="tasks-list">
+                <!-- Tasks will be dynamically added here -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">📭</div>
+                <p>No tasks yet!  Add one above to get started. </p>
+            </div>
+        </div>
+
+        <!-- Clear Completed Button -->
+        <div class="clear-container">
+            <button id="clear-completed-btn" class="clear-btn">
+                🧹 Clear Completed Tasks
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with 💙 using JavaScript | Task Master Pro</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
